@@ -6,7 +6,7 @@
 
   > 我借了我朋友潇湘竹的iphone5，在电脑的fiddler中抓取知乎的数据包（使用fiddler抓取iphone的包的方法在网上可以找的到，这里就不详述了）。
 
-   > 首先是知乎登陆的API，在fiddler中可看出其post的地址是https://oauth.zhihu.com/token，其Request Headers如下（使用c#编写，）：
+   首先是知乎登陆的API，在fiddler中可看出其post的地址是https://oauth.zhihu.com/token，其Request Headers如下（使用c#编写，）：
 
 ```
 public static HttpAssistant.Header requestHeader = new HttpAssistant.Header();
