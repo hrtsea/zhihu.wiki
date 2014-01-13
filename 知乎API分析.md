@@ -3,7 +3,9 @@
 [原始链接](http://jokerblog.duapp.com/?cat=5)  
                                      
   > 作为一个WindowsPhone并常刷知乎的用户，我一直期待知乎windowsphone版客户端的发布。可根据经验，WindowsPhone这种小众群体一般很难获得关注，其应用的缺乏简直令人心酸。所谓求人不如求自己，于是我打算分析知乎的API，自己写一个WindowsPhone版的客户端。
+
   我借了我朋友潇湘竹的iphone5，在电脑的fiddler中抓取知乎的数据包（使用fiddler抓取iphone的包的方法在网上可以找的到，这里就不详述了）。
+
     首先是知乎登陆的API，在fiddler中可看出其post的地址是https://oauth.zhihu.com/token，其Request Headers如下（使用c#编写，）：
 
 ```
