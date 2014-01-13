@@ -1,14 +1,15 @@
 知乎API分析
 ==========================
-http://jokerblog.duapp.com/?cat=5                                             
+http://jokerblog.duapp.com/?cat=5      
+                                       
     作为一个WindowsPhone并常刷知乎的用户，我一直期待知乎windowsphone版客户端的发布。可根据经验，WindowsPhone这种小众群体一般很难获得关注，其应用的缺乏简直令人心酸。所谓求人不如求自己，于是我打算分析知乎的API，自己写一个WindowsPhone版的客户端。
 
   我借了我朋友潇湘竹的iphone5，在电脑的fiddler中抓取知乎的数据包（使用fiddler抓取iphone的包的方法在网上可以找的到，这里就不详述了）。
 
     首先是知乎登陆的API，在fiddler中可看出其post的地址是https://oauth.zhihu.com/token，其Request Headers如下（使用c#编写，）：
 ```
- public static HttpAssistant.Header requestHeader = new HttpAssistant.Header();
- requestHeader.Method = HttpAssistant.HttpRequestMethods.Post;
+public static HttpAssistant.Header requestHeader = new HttpAssistant.Header();
+requestHeader.Method = HttpAssistant.HttpRequestMethods.Post;
 requestHeader.AcceptEncoding = "gzip, deflate";
 requestHeader.Accept = "application/json";
 requestHeader.Connection = "Keep-Alive";
@@ -22,11 +23,15 @@ requestHeader.XAPPVERSION = "2.1.0";
 ```
 {"token_type":"bearer","access_token":"fc25004cfe424c83bec4e0189428b345","expires_in":2592000,"refresh_token":"6595ad8bcd9a489a965f2282bf54a04f"}
 ```
+
 其post值为：
+
 ```
 client_id=4bc899f2695f417eb733f3d21a7be0&client_key=d179a1e11f2347a48c7f928d354621&email=panshichen_joker%40outlook.com&grant_type=password&password=111111
 ```
+
 经过删除并重装客户端及换账号登陆等操作，可知以下数据始终不变：
+
 ```
 private string clientId = "4bc899f2695f417eb733f3d21a7be0";
         private string clientKey = "d179a1e11f2347a48c7f928d354621";
@@ -35,6 +40,7 @@ private string clientId = "4bc899f2695f417eb733f3d21a7be0";
 且：
 authBearer += accessToken;
 ```
+
 按上述数据提交，发现登陆成功！
 
 这着的知乎api就没什么内容了，以下是知乎的各个api，其post地址为：
